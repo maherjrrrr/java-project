@@ -37,7 +37,7 @@ Each test states what should happen before it runs (**Expected**); **Actual** is
 | AUTH-15 | Authentication | Failures older than 15 minutes are forgotten | Only 1 failure is counted after the pause | 4 old failures forgotten; now counted: 1 | PASS |
 | AUTH-16 | Authentication | A successful sign-in clears earlier failures | No failures remain after a good sign-in | 3 failures cleared by one good sign-in | PASS |
 | AUTH-17 | Authentication | An administrator reset removes the lock | The user can sign in at once | Locked, then reset by the administrator, then signed in | PASS |
-| AUTH-18 | Authentication | Passwords are stored as salted PBKDF2 hashes, never as text | Stored value starts with pbkdf2$ and holds no password text | Stored: pbkdf2$120000$QXi7qO7bmjfAUX... | PASS |
+| AUTH-18 | Authentication | Passwords are stored as salted PBKDF2 hashes, never as text | Stored value starts with pbkdf2$ and holds no password text | Stored: pbkdf2$120000$GvdqIlxBY2hUfU... | PASS |
 | AUTH-19 | Authentication | The same password gives different hashes (unique salt) | Two different hashes, both verify | Hashes differ; both verify | PASS |
 | AUTH-20 | Authentication | A hash made with fewer rounds is replaced by a stronger one at the next sign-in | After sign-in the stored hash uses today's rounds and still works | 1000 rounds replaced by 120000; password still works | PASS |
 | AUTH-21 | Authentication | A damaged stored hash never matches and never crashes | No match, no crash, generic message | 6 damaged hashes: none matched, none crashed | PASS |
@@ -159,7 +159,7 @@ Each test states what should happen before it runs (**Expected**); **Actual** is
 | DAT-03 | Security | Data files are readable by the owner only | Folder rwx------ and every file rw------- | Folder rwx------; 10 files, all rw------- | PASS |
 | DAT-04 | Normal | No temporary file is left behind | No .tmp file in the folder | 10 files in the folder, none temporary | PASS |
 | DAT-05 | Error handling | A damaged data file is reported, not shown as a crash | A DataFileException with plain words; no technical detail | Message: The data file 'users.tsv' is damaged. Restore it from a backup or ask the administrator. | PASS |
-| ERR-01 | Error handling | An unexpected error shows only a reference, never details | Output has 'reference ERR-' and no exception name; the detail is in errors.log | Shown: Something went wrong (reference ERR-68AE92). Tell the administrator the reference. \| detail is in errors.log only | PASS |
+| ERR-01 | Error handling | An unexpected error shows only a reference, never details | Output has 'reference ERR-' and no exception name; the detail is in errors.log | Shown: Something went wrong (reference ERR-C353F7). Tell the administrator the reference. \| detail is in errors.log only | PASS |
 | ERR-02 | Error handling | A broken rule is explained in plain words | 'The selling price must be more than zero.' and nothing technical | Shown: The selling price must be more than zero. | PASS |
 | ERR-03 | Error handling | A denied action says only that it is not allowed | Only 'You are not allowed to do that.' | You are not allowed to do that. | PASS |
 | UI-01 | Normal | First start: create the administrator, sign in, sign out | Setup, sign-in and sign-out all work through the screen | Setup offered, administrator created, menu shown, signed out | PASS |

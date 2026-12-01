@@ -48,7 +48,7 @@ public final class DemoData {
         accounting.post(finance, "2026-11-05", "Hotel sale to an agent", List.of(
                 new AccountingService.LineInput("1201", "1500.50", ""), new AccountingService.LineInput("4101", "", "1500.50")));
         out.println("Demo data added. Every demo user has the password " + PASSWORD + ".");
-        out.println("Sign in as demo.admin, demo.finance, demo.ops, demo.sales, demo.traffic ... (see README).");
+        out.println("Demo users: demo.admin, demo.finance, demo.financemgr, demo.headops, demo.headcontracting, demo.ops, demo.headtraffic, demo.traffic, demo.sales.");
     }
 
     private static User find(Database db, String username) {
