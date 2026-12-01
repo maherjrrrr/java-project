@@ -1,17 +1,10 @@
 @echo off
-rem Windows version of build.sh. Usage: build.bat [build|test|run] [program options]
-setlocal
+rem Windows: build.bat [build|test|run|clean] [program options]   (the work is done by Build.java)
 cd /d "%~dp0"
-if not exist out mkdir out
-javac -Xlint:all -d out src\main\java\trivnix\*.java || exit /b 1
-if "%1"=="test" (
-  javac -Xlint:all -cp out -d out src\test\java\trivnix\*.java || exit /b 1
-  java -cp out trivnix.TestRunner docs\test-results.md
-  exit /b %errorlevel%
+where java >nul 2>nul
+if errorlevel 1 (
+  echo Java was not found. Install a JDK version 17 or newer and open a new window.
+  exit /b 1
 )
-if "%1"=="run" (
-  shift
-  java -cp out trivnix.Main %*
-  exit /b %errorlevel%
-)
-echo Built into out
+java Build.java %*
+exit /b %errorlevel%

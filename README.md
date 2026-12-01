@@ -25,12 +25,15 @@ You need a JDK, version 17 or newer (built and tested with 21). No other library
 ./build.sh run --demo # start it with made-up demo data (see below)
 ```
 
-On Windows use `build.bat`, `build.bat test` or `build.bat run --demo`. Without the scripts:
+**On Windows** use `build.bat`, `build.bat test` or `build.bat run --demo` in a Command Prompt opened in the project folder.
+`build.sh` and `build.bat` only call `Build.java`, which does the work and behaves the same on every system, so on any system you can also run it directly:
 
-```bash
-mkdir -p out && javac -d out src/main/java/trivnix/*.java
-java -cp out trivnix.Main --demo
 ```
+java Build.java test
+java Build.java run --demo
+```
+
+(`java Build.java` needs no compiling first. It works with a space in the folder name too.) Tested on Linux with Java 21; `build.bat` is a three-line wrapper that checks that Java is installed and was not run on Windows itself.
 
 Options: `--data FOLDER` chooses where the program keeps its files (default `./data`, which is not uploaded to GitHub); `--demo` fills an **empty** data folder with demo data.
 
@@ -113,7 +116,8 @@ Line numbers are for the files in `src/main/java/trivnix/`.
 src/main/java/trivnix/   the program (Main, App, Console, the services, Validator, Database ...)
 src/test/java/trivnix/   the 158 tests (TestRunner and the test classes)
 docs/test-results.md     every test with its expected and actual result
-build.sh, build.bat      compile, test and run
+Build.java               compile, test and run (works the same on every system)
+build.sh, build.bat      short ways to start Build.java
 ```
 
 ## Testing
