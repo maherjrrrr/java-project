@@ -1,0 +1,7 @@
+# compiled classes and the program's own data (passwords hashes, logs) never go to GitHub
+out/
+data/
+*.class
+.DS_Store
+.idea/
+*.iml
